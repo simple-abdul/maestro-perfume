@@ -199,7 +199,24 @@ section.sec{padding-block:52px 4px}
 .size[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .size small{display:block;color:var(--muted);font-weight:500}
 .price{font:600 38px/1 var(--serif);margin:6px 0 16px}
-.buyrow{display:flex;gap:10px;align-items:center}
+.buyrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card .pr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.addc{position:relative;z-index:3;width:34px;height:34px;border-radius:50%;background:var(--gold-hi);color:#1b1408;display:grid;place-items:center;flex:none}
+.addc .ic{width:17px;height:17px}
+.cartl{display:grid;gap:12px;margin-top:22px}
+.ci{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px}
+.ci img{width:72px;height:96px;object-fit:cover;border-radius:12px;background:var(--tile)}
+.ci .b{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi);font-weight:700}
+.ci .n{font:600 19px/1.15 var(--serif)}
+.ci .szs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ci .szs button{padding:4px 9px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted)}
+.ci .szs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qty{display:flex;flex-direction:column;align-items:center;gap:6px}
+.qty .row{display:flex;align-items:center;gap:6px}
+.qty .row button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);font-weight:700}
+.qty .rm{font-size:12px;color:var(--muted);text-decoration:underline}
+.cartsum{margin-top:20px;padding:18px;border-radius:20px;background:var(--surface);border:1px solid var(--line);display:grid;gap:12px}
+.cartsum .btn{width:100%}
 .buyrow .btn{flex:1}
 .circle{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;background:var(--surface)}
 .circle[aria-pressed="true"]{color:#e0564b;border-color:#e0564b}
@@ -288,10 +305,10 @@ footer .seg{width:260px;max-width:100%}
 <script>
 /* ============ CONFIG: shu yerni o'zingiz to'ldiring / заполните здесь ============ */
 const CONFIG = {
-  TG: "",                       // Telegram username, masalan "maestro_perfume" (@ belgisiz). Bo'sh bo'lsa, tugma buyurtma matnini nusxalaydi.
+  TG: "Abdulloh_0513",                       // Telegram username, masalan "maestro_perfume" (@ belgisiz). Bo'sh bo'lsa, tugma buyurtma matnini nusxalaydi.
   PHONE_DISPLAY: "(99) 194 04 14",
   PHONE_TEL: "+998991940414",
-  SIZES: [50],                  // mavjud hajmlar (ml), masalan [10, 30, 50]
+  SIZES: [10, 20, 30, 50, 100],                  // mavjud hajmlar (ml), masalan [10, 30, 50]
   PRICES: {},                   // narxlar, masalan { "aventus": {50: 350000} }  (so'm). Bo'sh bo'lsa "Narxni so'rang" chiqadi.
   NEW: []                       // "YANGI" belgisi qo'yiladigan atirlar, masalan ["aventus","delina"]
 };
@@ -334,7 +351,7 @@ uz:{
  delT:"Yetkazish va to'lov",delP:["Buyurtma Telegram orqali qabul qilinadi.","Yetkazish usuli, muddati va to'lov tafsilotlari buyurtma vaqtida Telegramda kelishiladi.","Andijondagi do'konimizdan o'zingiz ham olib ketishingiz mumkin."],
  conT:"Aloqa",conLead:"Savol bo'lsa, yozing yoki qo'ng'iroq qiling.",phone:"Telefon",tg:"Telegram",addr:"Do'kon",addrV:"Andijon, savdo markazi",copy:"Nusxalash",call:"Qo'ng'iroq",write:"Yozish",tgMissing:"Telegram nomi hali qo'shilmagan",
  theme:"Mavzu",auto:"Avto",light:"Yorug'",dark:"Tungi",rights:"Barcha huquqlar himoyalangan.",
- g:{m:"Erkaklar uchun",f:"Ayollar uchun",u:"Uniseks"},msgHello:"Assalomu alaykum! Buyurtma bermoqchiman:",ml:"ml",
+ g:{m:"Erkaklar uchun",f:"Ayollar uchun",u:"Uniseks"},msgHello:"Assalomu alaykum! Buyurtma bermoqchiman:",msgPrice:"Narxini aytib bera olasizmi?",ml:"ml",
  e404:"Sahifa topilmadi"},
 ru:{
  menu:"Меню",catalog:"Каталог",collections:"Подборки",quiz:"Подбор аромата",reviews:"Отзывы",about:"О нас",faq:"Вопросы и ответы",delivery:"Доставка и оплата",contact:"Контакты",info:"Информация",shop:"Магазин",follow:"Связь",
@@ -372,7 +389,7 @@ ru:{
  delT:"Доставка и оплата",delP:["Заказы принимаются через Telegram.","Способ и срок доставки, а также детали оплаты согласовываются при заказе в Telegram.","Заказ можно забрать самостоятельно в нашем магазине в Андижане."],
  conT:"Контакты",conLead:"Есть вопрос? Напишите или позвоните.",phone:"Телефон",tg:"Telegram",addr:"Магазин",addrV:"Андижан, торговый центр",copy:"Копировать",call:"Позвонить",write:"Написать",tgMissing:"Telegram пока не добавлен",
  theme:"Тема",auto:"Авто",light:"Светлая",dark:"Тёмная",rights:"Все права защищены.",
- g:{m:"Мужской",f:"Женский",u:"Унисекс"},msgHello:"Здравствуйте! Хочу заказать:",ml:"мл",
+ g:{m:"Мужской",f:"Женский",u:"Унисекс"},msgHello:"Здравствуйте! Хочу заказать:",msgPrice:"Подскажите, пожалуйста, цену?",ml:"мл",
  e404:"Страница не найдена"}
 };
 const NOTES={
@@ -409,6 +426,8 @@ const P=[
  {id:"dior-sauvage",brand:"Dior",name:"Sauvage",g:"m",n:["berg","zy","amb"],o:["daily","active","date"],s:2,svg:["#4f7fb0","#101c2e"]},
  {id:"bvlgari-tygar",brand:"Bvlgari",name:"Tygar",g:"m",n:["grey","amb","yog"],o:["active","evening"],s:3,svg:["#b8b8b8","#222"]}
 ];
+Object.assign(T.uz,{cart:"Savatcha",toCart:"Savatchaga",added:"Savatchaga qo'shildi",cartEmpty:"Savatcha bo'sh. Atir sahifasida «Savatchaga» tugmasini bosing.",cartOrder:"Hammasini Telegramda buyurtma qilish",cartClear:"Savatchani tozalash",rm:"O'chirish",total:"Jami",pcs:"ta",cartNote:"Narxlarni Telegramda aytamiz. 30 ml va undan ko'p buyurtmaga yetkazib berish bepul.",cartIntro:"Tanlangan atirlar:"});
+Object.assign(T.ru,{cart:"Корзина",toCart:"В корзину",added:"Добавлено в корзину",cartEmpty:"Корзина пуста. Нажмите «В корзину» на странице аромата.",cartOrder:"Заказать всё в Telegram",cartClear:"Очистить корзину",rm:"Удалить",total:"Итого",pcs:"шт",cartNote:"Цены сообщим в Telegram. Доставка бесплатна от 30 мл.",cartIntro:"Выбранные ароматы:"});
 MP_EXT({T,NOTES,OCC,P});
 const BY=Object.fromEntries(P.map(p=>[p.id,p]));
 
@@ -420,6 +439,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const notesOf=p=>(lang==="uz"&&p.nf)?p.nf:p.n.map(k=>(NOTES[k]||{})[lang]||k);
 const I={
+ bag:'<svg class="ic" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
  menu:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
  x:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
  heart:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9.2C1.6 7.4 3.7 4.5 6.8 4.5c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3 3.1 0 5.2 2.9 3.8 6.3C19 15.6 12 20 12 20z"/></svg>',
@@ -464,14 +484,23 @@ function copy(txt,okMsg){
 }
 function orderText(p,size){
   const pr=price(p,size);
-  return `${t().msgHello}\n${p.name}${p.brand!=="Maestro"?" ("+p.brand+")":""} — ${size} ${t().ml}${pr?" — "+pr:""}\n${location.href.split("#")[0]}#p-${p.id}`;
+  return `${t().msgHello}\n${p.name}${p.brand!=="Maestro"?" ("+p.brand+")":""} — ${size} ${t().ml}${pr?" — "+pr:""}${pr?"":"\n"+t().msgPrice}\n${location.href.split("#")[0]}#p-${p.id}`;
 }
 function orderBtn(p,size,cls="btn"){
   const txt=orderText(p,size);
-  if(CONFIG.TG) return `<a class="${cls}" target="_blank" rel="noopener" href="https://t.me/${CONFIG.TG}?text=${encodeURIComponent(txt)}">${I.tg}${t().order}</a>`;
+  if(CONFIG.TG) return `<a class="${cls}" target="_blank" rel="noopener" href="https://t.me/${CONFIG.TG}?text=${encodeURIComponent(txt)}" data-tgcopy="${esc(txt)}">${I.tg}${t().order}</a>`;
   return `<button class="${cls}" data-copy="${esc(txt)}">${I.tg}${t().order}</button>`;
 }
 const isFav=id=>favs.includes(id);
+let cart=[];
+const cartCount=()=>cart.reduce((a,x)=>a+x.q,0);
+function saveCart(){store.set("mp_cart",JSON.stringify(cart));renderHeader()}
+function cartAdd(id,size){size=+size||30;const ex=cart.find(x=>x.id===id&&x.size===size);if(ex)ex.q++;else cart.push({id,size,q:1});saveCart();toast(t().added)}
+function cartText(){const tt=t();return `${tt.msgHello}\n`+cart.map((x,i)=>{const p=BY[x.id];return `${i+1}) ${p.name}${p.brand!=="Maestro"?" ("+p.brand+")":" (Maestro)"} — ${x.size} ${tt.ml}${x.q>1?" × "+x.q:""}`}).join("\n")+`\n${tt.total}: ${cartCount()} ${tt.pcs}\n${tt.msgPrice}`}
+function cartOrderBtn(){const txt=cartText(),tt=t();if(CONFIG.TG)return `<a class="btn" target="_blank" rel="noopener" href="https://t.me/${CONFIG.TG}?text=${encodeURIComponent(txt)}" data-tgcopy="${esc(txt)}">${I.tg}${tt.cartOrder}</a>`;return `<button class="btn" data-copy="${esc(txt)}">${I.tg}${tt.cartOrder}</button>`}
+function pageCart(){const tt=t();if(!cart.length)return `<div class="page wrap fade"><h1>${tt.cart}</h1><div class="empty" style="margin-top:22px">${tt.cartEmpty}<br><br><a class="btn sm" href="#catalog">${tt.catalog}</a></div></div>`;
+ return `<div class="page wrap fade" style="max-width:760px"><h1>${tt.cart}</h1><div class="cartl">${cart.map((x,i)=>{const p=BY[x.id];return `<div class="ci"><a href="#p-${p.id}">${p.img?`<img src="img/p-${p.id}.jpg" alt="">`:bottleSVG(p)}</a><div style="min-width:0"><div class="b">${esc(p.brand)}</div><div class="n">${esc(p.name)}</div><div class="szs">${CONFIG.SIZES.map(s=>`<button data-csz="${i}" data-v="${s}" aria-pressed="${s===x.size}">${s} ${tt.ml}</button>`).join("")}</div></div><div class="qty"><div class="row"><button data-cq="${i}" data-d="-1" aria-label="-">−</button><b>${x.q}</b><button data-cq="${i}" data-d="1" aria-label="+">+</button></div><button class="rm" data-crm="${i}">${tt.rm}</button></div></div>`}).join("")}</div>
+ <div class="cartsum"><div style="display:flex;justify-content:space-between;font-weight:700"><span>${tt.total}</span><span>${cartCount()} ${tt.pcs}</span></div>${cartOrderBtn()}<p class="muted" style="margin:0;font-size:12px">${tt.cartNote}</p><button class="btn ghost sm" data-cclear="1">${tt.cartClear}</button></div></div>`}
 function toggleFav(id){favs=isFav(id)?favs.filter(x=>x!==id):[...favs,id];store.set("mp_favs",JSON.stringify(favs));renderHeader();document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>b.setAttribute("aria-pressed",isFav(id)))}
 
 /* ============ components ============ */
@@ -483,7 +512,7 @@ function card(p){
    <a class="pic stretch" href="#p-${p.id}" aria-label="${esc(p.name)}">${pic(p)}</a>
    <div class="meta"><div class="b">${esc(p.brand)}</div><div class="n">${esc(p.name)}</div>
    <div class="nt">${notesOf(p).slice(0,3).join(" · ")}</div>${seasonMini(p)}
-   <div class="pr">${lo?t().from+" "+price(p,Object.keys(CONFIG.PRICES[p.id])[0]):t().priceAsk}</div></div></article>`;
+   <div class="pr"><span>${lo?t().from+" "+price(p,Object.keys(CONFIG.PRICES[p.id])[0]):t().priceAsk}</span><button class="addc" data-addcart="${p.id}" data-sz="30" aria-label="${t().toCart}">${I.bag}</button></div></div></article>`;
 }
 function renderHeader(){
   const tt=t(),cur=route.split("-")[0];
@@ -494,7 +523,8 @@ function renderHeader(){
    <nav class="desk" aria-label="${tt.menu}">${nav.map(([r,l])=>`<a href="#${r}" class="${cur===r?"on":""}">${l}</a>`).join("")}</nav>
    <div class="lang" role="group" aria-label="Til">${["uz","ru"].map(l=>`<button data-lang="${l}" aria-pressed="${lang===l}">${l.toUpperCase()}</button>`).join("")}</div>
    <button class="iconbtn" id="themeBtn" aria-label="${tt.theme}">${isDark()?I.sun:I.moon}</button>
-   <a class="iconbtn" href="#favorites" aria-label="${tt.favs}">${I.heart}${favs.length?`<span class="badge">${favs.length}</span>`:""}</a></div>`;
+   <a class="iconbtn" href="#favorites" aria-label="${tt.favs}">${I.heart}${favs.length?`<span class="badge">${favs.length}</span>`:""}</a>
+   <a class="iconbtn" href="#cart" aria-label="${tt.cart}">${I.bag}${cartCount()?`<span class="badge">${cartCount()}</span>`:""}</a></div>`;
 }
 function isDark(){const r=document.documentElement.getAttribute("data-theme");if(r)return r==="dark";return matchMedia("(prefers-color-scheme: dark)").matches}
 const HOST_THEME=document.documentElement.getAttribute("data-theme");
@@ -593,7 +623,7 @@ function closeSheet(){$("#sheet").classList.remove("on");if(!$("#drawer").classL
 
 function pagePDP(id){
   const p=BY[id];if(!p)return `<div class="page wrap"><h1>${t().e404}</h1><p><a class="link" href="#catalog">${t().catalog}</a></p></div>`;
-  const tt=t(),size=pdpSize||CONFIG.SIZES[0];
+  const tt=t(),size=pdpSize||30;
   const sim=P.filter(x=>x.id!==p.id&&(x.g===p.g||x.n.some(n=>p.n.includes(n)))).slice(0,4);
   const idx=P.indexOf(p),nx=P[(idx+1)%P.length];
   const pr=price(p,size);
@@ -603,11 +633,11 @@ function pagePDP(id){
   <div><span class="eyebrow">${esc(p.brand)} · ${tt.g[p.g]}</span><h1>${esc(p.name)}</h1>
    <div class="notes">${notesOf(p).map(n=>`<span class="note">${n}</span>`).join("")}</div>
    ${catInfo(p,lang)}
-   <p class="muted" style="margin:0 0 14px">${p.cat?"":tt.inspired+". "}${tt.strength}: ${STR[p.s][lang].toLowerCase()}.</p>
+   <p class="muted" style="margin:0 0 14px">${p.cat&&p.brand!=="Maestro"?"":tt.inspired+". "}${tt.strength}: ${STR[p.s][lang].toLowerCase()}.</p>
    <div class="eyebrow" style="color:var(--muted)">${tt.pickSize}</div>
    <div class="sizes">${CONFIG.SIZES.map(s=>`<button class="size" data-size="${s}" aria-pressed="${s===size}">${s}<small>${tt.ml}</small></button>`).join("")}</div>
    <div class="price">${pr||`<span style="font-size:26px;color:var(--muted)">${tt.priceAsk}</span>`}</div>
-   <div class="buyrow">${orderBtn(p,size)}<button class="circle" data-fav="${p.id}" aria-pressed="${isFav(p.id)}" aria-label="${tt.favs}">${I.heart}</button></div>
+   <div class="buyrow"><button class="btn ghost" data-addcart="${p.id}" data-sz="${size}">${I.bag}${tt.toCart}</button>${orderBtn(p,size)}<button class="circle" data-fav="${p.id}" aria-pressed="${isFav(p.id)}" aria-label="${tt.favs}">${I.heart}</button></div>
    <p class="muted" style="font-size:12px;margin:8px 0 0">${tt.tgNote}</p>
    <ul class="perks"><li>${I.tg}${tt.perk1}</li><li>${I.pin}${tt.perk2}</li><li>${I.drop}${tt.perk3}</li></ul>
    <div class="eyebrow" style="color:var(--muted);margin-bottom:8px">${tt.suits}</div>
@@ -688,7 +718,7 @@ function render(){
   renderHeader();renderDrawer();
   let html;
   if(r.startsWith("p-"))html=pagePDP(r.slice(2));
-  else html=({home:pageHome,catalog:pageCatalog,collections:pageCollections,quiz:pageQuiz,reviews:pageReviews,about:pageAbout,faq:pageFaq,delivery:pageDelivery,contact:pageContact,favorites:pageFavs}[r]||pageHome)();
+  else html=({home:pageHome,catalog:pageCatalog,collections:pageCollections,quiz:pageQuiz,reviews:pageReviews,about:pageAbout,faq:pageFaq,delivery:pageDelivery,contact:pageContact,favorites:pageFavs,cart:pageCart}[r]||pageHome)();
   $("#main").innerHTML=html+renderFooter();
   if(r==="catalog")paintResults();
   setupAfter(r);
@@ -724,6 +754,12 @@ document.addEventListener("click",e=>{
   if(c.id==="themeBtn"){theme=isDark()?"light":"dark";store.set("mp_theme",theme);applyTheme();render();return}
   if(c.dataset.themeSet){theme=c.dataset.themeSet;store.set("mp_theme",theme);applyTheme();render();return}
   if(c.dataset.fav){e.preventDefault();toggleFav(c.dataset.fav);if(route==="favorites")render();return}
+  if(c.dataset.addcart){e.preventDefault();cartAdd(c.dataset.addcart,c.dataset.sz);return}
+  if(c.dataset.csz!==undefined){cart[+c.dataset.csz].size=+c.dataset.v;saveCart();render();return}
+  if(c.dataset.cq!==undefined){const x=cart[+c.dataset.cq];x.q+=+c.dataset.d;if(x.q<1)cart.splice(+c.dataset.cq,1);saveCart();render();return}
+  if(c.dataset.crm!==undefined){cart.splice(+c.dataset.crm,1);saveCart();render();return}
+  if(c.dataset.cclear){cart=[];saveCart();render();return}
+  if(c.dataset.tgcopy!==undefined){try{navigator.clipboard.writeText(c.dataset.tgcopy)}catch(_){}return}
   if(c.dataset.copy!==undefined){copy(c.dataset.copy,c.dataset.ok&&t().copied.length?(lang==="uz"?"Nusxalandi":"Скопировано"):undefined);return}
   if(c.dataset.hb){heroBrand=c.dataset.hb;render();return}
   if(c.dataset.g){F.g=c.dataset.g;render();return}
@@ -755,6 +791,7 @@ window.addEventListener("hashchange",go);
   const l=store.get("mp_lang");if(l==="uz"||l==="ru")lang=l;
   const th=store.get("mp_theme");if(th==="light"||th==="dark"||th==="auto")theme=th;applyTheme();
   try{favs=JSON.parse(store.get("mp_favs")||"[]").filter(x=>BY[x])}catch(e){favs=[]}
+  try{cart=JSON.parse(store.get("mp_cart")||"[]").filter(x=>x&&BY[x.id])}catch(e){cart=[]}
   go();
 })();
 </script>
