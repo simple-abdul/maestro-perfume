@@ -188,16 +188,18 @@ section.sec{padding-block:52px 4px}
 @media(min-width:860px){.pdp{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:start}.pdp .gal{position:sticky;top:90px}}
 .gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:26px;background:var(--tile);box-shadow:var(--shadow)}
 .gal-track::-webkit-scrollbar{display:none}
-.gal-track>div{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1/1.08;display:grid;place-items:center;overflow:hidden}
+.gal-track>div{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden}
 .gal-track img,.gal-track svg{width:100%;height:100%;object-fit:cover}
 .gal-track .full img{object-fit:contain}
 .pdp h1{font-size:clamp(42px,9vw,64px);margin-top:6px}
 .notes{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
 .note{padding:6px 12px;border-radius:999px;background:var(--surface2);font-size:13px;font-weight:600}
-.sizes{display:flex;gap:10px;margin:10px 0 16px;flex-wrap:wrap}
-.size{min-width:84px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);text-align:center;font-weight:700}
+.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 16px;max-width:480px}
+.size{min-width:0;padding:10px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);text-align:center;font-weight:700}
 .size[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.size small{display:block;color:var(--muted);font-weight:500}
+.size small{display:block;color:var(--muted);font-weight:600;font-size:12px;margin-top:2px;white-space:nowrap}
+.card .sz{font-size:11.5px;color:#b7ad98;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci .cp{font-size:13px;font-weight:700;margin-top:8px;color:var(--gold)}
 .price{font:600 38px/1 var(--serif);margin:6px 0 16px}
 .buyrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .card .pr{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -216,7 +218,11 @@ section.sec{padding-block:52px 4px}
 .qty .row button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);font-weight:700}
 .qty .rm{font-size:12px;color:var(--muted);text-decoration:underline}
 .cartsum{margin-top:20px;padding:18px;border-radius:20px;background:var(--surface);border:1px solid var(--line);display:grid;gap:12px}
-.cartsum .btn{width:100%}
+.cartsum{grid-template-columns:minmax(0,1fr)}
+.cartsum .btn{width:100%;padding-inline:12px}
+@media(max-width:480px){header.top .logo span{font-size:15px;letter-spacing:.1em}header.top .logo small{letter-spacing:.2em}header.top .logo{gap:6px;min-width:0}header.top .iconbtn{width:34px}}
+@media(max-width:380px){header.top .logo img{display:none}}
+@media(max-width:350px){.sizes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .buyrow .btn{flex:1}
 .circle{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;background:var(--surface)}
 .circle[aria-pressed="true"]{color:#e0564b;border-color:#e0564b}
@@ -301,7 +307,8 @@ footer .seg{width:260px;max-width:100%}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="catalog.js"></script>
+<script src="prices.js?v=20261227"></script>
+<script src="catalog.js?v=20261227"></script>
 <script>
 /* ============ CONFIG: shu yerni o'zingiz to'ldiring / заполните здесь ============ */
 const CONFIG = {
@@ -309,7 +316,7 @@ const CONFIG = {
   PHONE_DISPLAY: "(99) 194 04 14",
   PHONE_TEL: "+998991940414",
   SIZES: [6, 10, 20, 30, 50, 100],                  // mavjud hajmlar (ml), masalan [10, 30, 50]
-  PRICES: {"haute-fragrance-company-devil-s-intrigue":{"6":150000,"10":220000,"20":420000,"30":610000,"50":980000,"100":1860000},"gritti-tutu-blanc":{"6":100000,"10":150000,"20":280000,"30":400000,"50":630000,"100":1160000},"delina":{"6":130000,"10":200000,"20":380000,"30":550000,"50":880000,"100":1660000},"dolce-gabbana-l-imperatrice":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"ajmal-amberwood":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"lacoste-l-12-12-blanc":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"escentric-molecules-molecule-02":{"6":100000,"10":150000,"20":280000,"30":400000,"50":630000,"100":1160000},"kenzo-homme-marine":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maison-francis-kurkdjian-baccarat-rouge-540":{"6":150000,"10":220000,"20":420000,"30":610000,"50":980000,"100":1860000},"valentino-uomo-born-in-roma-intense":{"6":130000,"10":190000,"20":360000,"30":520000,"50":830000,"100":1560000},"ormonde-jayne-montabaco":{"6":130000,"10":190000,"20":360000,"30":520000,"50":830000,"100":1560000},"essential-parfums-bois-imperial":{"6":100000,"10":150000,"20":280000,"30":400000,"50":630000,"100":1160000},"le-labo-santal-33":{"6":140000,"10":210000,"20":400000,"30":580000,"50":930000,"100":1760000},"bvlgari-tygar":{"6":150000,"10":220000,"20":420000,"30":610000,"50":980000,"100":1860000},"tiziana-terenzi-kirke":{"6":100000,"10":150000,"20":280000,"30":400000,"50":630000,"100":1160000},"sospiro-accento":{"6":130000,"10":190000,"20":360000,"30":520000,"50":830000,"100":1560000},"orto-parisi-megamare":{"6":150000,"10":220000,"20":420000,"30":610000,"50":980000,"100":1860000},"hibiscus-mahajad":{"6":150000,"10":220000,"20":420000,"30":610000,"50":980000,"100":1860000},"maison-crivelli-oud-maracuja":{"6":150000,"10":220000,"20":420000,"30":610000,"50":980000,"100":1860000},"my-way":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"ex-nihilo-blue-talisman":{"6":150000,"10":220000,"20":420000,"30":610000,"50":980000,"100":1860000},"ex-nihilo-fleur-narcotique":{"6":140000,"10":210000,"20":400000,"30":580000,"50":930000,"100":1760000},"byredo-mojave-ghost":{"6":130000,"10":200000,"20":380000,"30":550000,"50":880000,"100":1660000},"byredo-marijuana":{"6":130000,"10":200000,"20":380000,"30":550000,"50":880000,"100":1660000},"byredo-bal-d-afrique":{"6":130000,"10":200000,"20":380000,"30":550000,"50":880000,"100":1660000},"giorgio-armani-acqua-di-gio":{"6":130000,"10":200000,"20":380000,"30":550000,"50":880000,"100":1660000},"giorgio-armani-acqua-di-gio-profumo":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"swy-intensely":{"6":100000,"10":150000,"20":280000,"30":400000,"50":630000,"100":1160000},"giorgio-armani-stronger-with-you-absolutely":{"6":100000,"10":150000,"20":280000,"30":400000,"50":630000,"100":1160000},"versace-versace-pour-homme":{"6":100000,"10":150000,"20":280000,"30":400000,"50":630000,"100":1160000},"versace-man-eau-fraiche":{"6":100000,"10":150000,"20":280000,"30":400000,"50":630000,"100":1160000},"antonio-banderas-blue-seduction":{"6":100000,"10":150000,"20":280000,"30":400000,"50":630000,"100":1160000},"carolina-herrera-chic-for-men":{"6":100000,"10":150000,"20":280000,"30":400000,"50":630000,"100":1160000},"kilian-black-phantom":{"6":150000,"10":220000,"20":420000,"30":610000,"50":980000,"100":1860000},"kilian-good-girl-gone-bad":{"6":150000,"10":220000,"20":420000,"30":610000,"50":980000,"100":1860000},"kilian-angel-s-share":{"6":150000,"10":220000,"20":420000,"30":610000,"50":980000,"100":1860000},"gucci-guilty":{"6":130000,"10":190000,"20":360000,"30":520000,"50":830000,"100":1560000},"gucci-flora":{"6":100000,"10":180000,"20":340000,"30":490000,"50":780000,"100":1430000},"dior-j-adore":{"6":100000,"10":150000,"20":280000,"30":400000,"50":630000,"100":1160000},"parfums-de-marly-sedley":{"6":130000,"10":200000,"20":380000,"30":550000,"50":880000,"100":1660000},"parfums-de-marly-greenley":{"6":130000,"10":200000,"20":380000,"30":550000,"50":880000,"100":1660000},"paco-rabanne-1-million":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"invictus":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"roja-parfums-isola-blu":{"6":200000,"10":300000,"20":580000,"30":850000,"50":1280000,"100":2460000},"dior-miss-dior-eau-de-parfum":{"6":100000,"10":150000,"20":280000,"30":400000,"50":630000,"100":1160000},"aqua-sapphire":{"6":180000,"10":270000,"20":520000,"30":760000,"50":1230000,"100":2360000},"boadicea-the-victorious-blue-sapphire":{"6":180000,"10":270000,"20":520000,"30":760000,"50":1230000,"100":2360000},"marc-antoine-barrois-ganymede":{"6":130000,"10":200000,"20":380000,"30":550000,"50":880000,"100":1660000},"tilia":{"6":130000,"10":200000,"20":380000,"30":550000,"50":880000,"100":1660000},"amouage-guidance":{"6":150000,"10":220000,"20":420000,"30":610000,"50":980000,"100":1860000},"arabian-hajar-aswad":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"amouage-interlude-man":{"6":140000,"10":210000,"20":400000,"30":580000,"50":930000,"100":1760000},"amouage-reflection-man":{"6":140000,"10":210000,"20":400000,"30":580000,"50":930000,"100":1760000},"amouage-epic-man":{"6":140000,"10":210000,"20":400000,"30":580000,"50":930000,"100":1760000},"ralph-lauren-polo-ultra-blue":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"ralph-lauren-polo-sport":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"sauvage-elixir":{"6":130000,"10":200000,"20":380000,"30":550000,"50":880000,"100":1660000},"dior-sauvage":{"6":180000,"10":270000,"20":520000,"30":760000,"50":1230000,"100":2360000},"clive-christian-matsukita":{"6":200000,"10":300000,"20":580000,"30":850000,"50":1280000,"100":2460000},"clive-christian-jump-up-and-kiss-me-hedonistic":{"6":200000,"10":300000,"20":580000,"30":850000,"50":1280000,"100":2460000},"chanel-chance-eau-splendide":{"6":130000,"10":190000,"20":360000,"30":520000,"50":830000,"100":1560000},"chanel-coco-mademoiselle":{"6":130000,"10":190000,"20":360000,"30":520000,"50":830000,"100":1560000},"chance-tendre":{"6":130000,"10":190000,"20":360000,"30":520000,"50":830000,"100":1560000},"chanelde-bleu":{"6":100000,"10":150000,"20":280000,"30":400000,"50":630000,"100":1160000},"chanel-no-5":{"6":130000,"10":190000,"20":360000,"30":520000,"50":830000,"100":1560000},"chanel-egoiste-platinum":{"6":100000,"10":150000,"20":280000,"30":400000,"50":630000,"100":1160000},"yves-saint-laurent-l-homme-parfum-intense":{"6":100000,"10":150000,"20":280000,"30":400000,"50":630000,"100":1160000},"yves-saint-laurent-libre":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"yves-saint-laurent-myslf":{"6":100000,"10":150000,"20":280000,"30":400000,"50":630000,"100":1160000},"jean-paul-gaultier-le-male-le-parfum":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"jean-paul-gaultier-le-male":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"jean-paul-gaultier-le-male-elixir":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"tom-ford-tobacco-vanille":{"6":150000,"10":220000,"20":420000,"30":610000,"50":980000,"100":1860000},"tom-ford-noir-extreme":{"6":130000,"10":190000,"20":360000,"30":520000,"50":830000,"100":1560000},"tom-ford-ombre-leather":{"6":100000,"10":150000,"20":280000,"30":400000,"50":630000,"100":1160000},"tom-ford-lost-cherry":{"6":150000,"10":220000,"20":420000,"30":610000,"50":980000,"100":1860000},"tom-ford-black-orchid":{"6":130000,"10":190000,"20":360000,"30":520000,"50":830000,"100":1560000},"tom-ford-oud-wood":{"6":180000,"10":270000,"20":520000,"30":760000,"50":1230000,"100":2360000},"creed-silver-mountain-water":{"6":140000,"10":210000,"20":400000,"30":580000,"50":930000,"100":1760000},"creed-aventus-absolu":{"6":150000,"10":220000,"20":420000,"30":610000,"50":980000,"100":1860000},"aventus":{"6":180000,"10":270000,"20":520000,"30":760000,"50":1230000,"100":2360000},"symphony":{"6":180000,"10":270000,"20":520000,"30":760000,"50":1230000,"100":2360000},"louis-vuitton-stellar-times":{"6":180000,"10":270000,"20":520000,"30":760000,"50":1230000,"100":2360000},"meteore":{"6":150000,"10":220000,"20":420000,"30":610000,"50":980000,"100":1860000},"louis-vuitton-l-immensite":{"6":150000,"10":220000,"20":420000,"30":610000,"50":980000,"100":1860000},"imagination":{"6":180000,"10":270000,"20":520000,"30":760000,"50":1230000,"100":2360000},"lv-lovers":{"6":150000,"10":220000,"20":420000,"30":610000,"50":980000,"100":1860000},"maestro-one-and-only":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-balder-salin":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-emerald-star":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-black-pineapple":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-blackberry-ice":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-blue-ocean":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-ehsasi-l-exclusive":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-berry-cocktail":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-fresco":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-fantasy-voyage":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-miss-caprice":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-mix-n-4":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-moonlight":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-avenow":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-royale-chocolate":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-apache-vibe":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-crystal":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-kisva":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-rose-musk":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-sheikh-hamdam":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-sultan-al-layl":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"maestro-triplo-metis":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"arabian-al-rawda":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"arabian-sheikh-abyadh":{"6":90000,"10":130000,"20":240000,"30":350000,"50":520000,"100":900000},"lost-in-paris":{"6":200000,"10":300000,"20":580000,"30":850000,"50":1280000,"100":2460000}},                   // narxlar, masalan { "aventus": {50: 350000} }  (so'm). Bo'sh bo'lsa "Narxni so'rang" chiqadi.
+  PRICES: MP_PRICES,                                // narxlar prices.js faylida
   NEW: ["maison-crivelli-oud-maracuja", "maestro-apache-vibe", "maestro-crystal", "maestro-kisva", "maestro-rose-musk", "maestro-sheikh-hamdam", "maestro-sultan-al-layl", "maestro-triplo-metis", "lacoste-l-12-12-blanc", "kenzo-homme-marine", "tiziana-terenzi-kirke", "roja-parfums-isola-blu", "dior-miss-dior-eau-de-parfum", "ralph-lauren-polo-ultra-blue", "ralph-lauren-polo-sport", "valentino-uomo-born-in-roma-intense", "paco-rabanne-1-million"]                       // "YANGI" belgisi qo'yiladigan atirlar, masalan ["aventus","delina"]
 };
 
@@ -318,7 +325,7 @@ const T = {
 uz:{
  menu:"Menyu",catalog:"Katalog",collections:"To'plamlar",quiz:"Atir tanlash",reviews:"Fikrlar",about:"Biz haqimizda",faq:"Savol-javob",delivery:"Yetkazish va to'lov",contact:"Aloqa",info:"Ma'lumot",shop:"Do'kon",follow:"Bog'lanish",
  tagline:"Premium atirlar. Andijon va Koreya.",order:"Buyurtma berish",allScents:"Barcha atirlari",allCatalog:"Butun katalog",
- heroEyebrow:"Maestro Perfume",heroTitle:"Hidingizni toping",heroLead:"Mashhur hidlardan ilhomlangan kolleksiya. Buyurtma Telegram orqali, bir daqiqada.",
+ heroEyebrow:"Maestro Perfume",heroTitle:"Hidingizni toping",heroLead:"Dunyo top brendlaridan ilhomlangan atirlar. Buyurtma Telegram orqali, bir daqiqada.",
  ticker:["Telegram orqali buyurtma","Andijon do'koni","Parfyum bar","Premium sifat","A'lo xizmat","Inspired collection"],
  fromColl:"Kolleksiyadan",scentsHomes:(n)=>`${n} ta atir. Har biriga o'z hikoyasi.`,
  quizEyebrow:"Atir tanlash",quizTitle:"Qaysi biri sizga mos?",quizLead:"5 ta savolga javob bering. Notalar, vaziyat va hid kuchi bo'yicha 3 ta atir tavsiya qilamiz.",quizStart:"Boshlash",
@@ -347,7 +354,7 @@ uz:{
  conc:"Atir turlari: farqi nimada?",concLead:"Atir turi moy ulushini bildiradi. Moy qancha ko'p bo'lsa, hid shuncha boy va uzoq turadi.",
  concRows:[["EDC","2–4%","Eau de Cologne. Eng yengil, tez uchadi."],["EDT","5–15%","Eau de Toilette. Kundalik yengil format."],["EDP","15–20%","Eau de Parfum. Ko'p brendlarning asosiy formati."],["Extrait","20–40%","Eng quyuq va eng uzoq saqlanadigan format."]],
  faqT:"Savol-javob",
- faqs:[["Qanday buyurtma beraman?","Atir sahifasida «Buyurtma berish» tugmasini bosing. Atir nomi yozilgan xabar Telegramda tayyor holda ochiladi, siz faqat yuborasiz."],["Atirlar original-mi?","Bu sahifadagi kolleksiya «Inspired collection»: mashhur hidlardan ilhomlangan atirlar. Original brend mahsuloti emas."],["Narxlar qayerda?","Narxni buyurtma vaqtida Telegramda aytamiz. Hajmga qarab farq qiladi."],["Atirni oldin sinab ko'ra olamanmi?","Ha, Andijondagi do'konimizda parfyum bar bor. U yerda hidni teringizda sinab ko'rasiz."],["Yetkazib berasizlarmi?","Yetkazish tafsilotlari buyurtma vaqtida Telegramda kelishiladi."]],
+ faqs:[["Qanday buyurtma beraman?","Atir sahifasida «Buyurtma berish» tugmasini bosing. Atir nomi yozilgan xabar Telegramda tayyor holda ochiladi, siz faqat yuborasiz."],["Atirlar original-mi?","Bu sahifadagi kolleksiya «Inspired collection»: mashhur hidlardan ilhomlangan atirlar. Original brend mahsuloti emas."],["Narxlar qayerda?","Narx har bir atir sahifasida hajmi yonida yozilgan: 6, 10, 20, 30, 50 va 100 ml."],["Atirni oldin sinab ko'ra olamanmi?","Ha, Andijondagi do'konimizda parfyum bar bor. U yerda hidni teringizda sinab ko'rasiz."],["Yetkazib berasizlarmi?","Yetkazish tafsilotlari buyurtma vaqtida Telegramda kelishiladi."]],
  delT:"Yetkazish va to'lov",delP:["Buyurtma Telegram orqali qabul qilinadi.","Yetkazish usuli, muddati va to'lov tafsilotlari buyurtma vaqtida Telegramda kelishiladi.","Andijondagi do'konimizdan o'zingiz ham olib ketishingiz mumkin."],
  conT:"Aloqa",conLead:"Savol bo'lsa, yozing yoki qo'ng'iroq qiling.",phone:"Telefon",tg:"Telegram",addr:"Do'kon",addrV:"Andijon, savdo markazi",copy:"Nusxalash",call:"Qo'ng'iroq",write:"Yozish",tgMissing:"Telegram nomi hali qo'shilmagan",
  theme:"Mavzu",auto:"Avto",light:"Yorug'",dark:"Tungi",rights:"Barcha huquqlar himoyalangan.",
@@ -356,7 +363,7 @@ uz:{
 ru:{
  menu:"Меню",catalog:"Каталог",collections:"Подборки",quiz:"Подбор аромата",reviews:"Отзывы",about:"О нас",faq:"Вопросы и ответы",delivery:"Доставка и оплата",contact:"Контакты",info:"Информация",shop:"Магазин",follow:"Связь",
  tagline:"Премиальные ароматы. Андижан и Корея.",order:"Заказать",allScents:"Все ароматы",allCatalog:"Весь каталог",
- heroEyebrow:"Maestro Perfume",heroTitle:"Найдите свой аромат",heroLead:"Коллекция по мотивам известных ароматов. Заказ через Telegram за минуту.",
+ heroEyebrow:"Maestro Perfume",heroTitle:"Найдите свой аромат",heroLead:"Ароматы по мотивам ведущих мировых брендов. Заказ через Telegram за минуту.",
  ticker:["Заказ через Telegram","Магазин в Андижане","Парфюмерный бар","Премиальное качество","Отличный сервис","Inspired collection"],
  fromColl:"Из коллекции",scentsHomes:(n)=>`${n} ароматов. У каждого своя история.`,
  quizEyebrow:"Подбор аромата",quizTitle:"Какой аромат вам подходит?",quizLead:"Ответьте на 5 вопросов. Мы предложим 3 аромата по нотам, поводу и силе шлейфа.",quizStart:"Начать",
@@ -385,7 +392,7 @@ ru:{
  conc:"Виды парфюмерии: в чём разница?",concLead:"Тип показывает долю масел. Чем их больше, тем богаче и дольше держится аромат.",
  concRows:[["EDC","2–4%","Eau de Cologne. Самый лёгкий, быстро улетучивается."],["EDT","5–15%","Eau de Toilette. Лёгкий формат на каждый день."],["EDP","15–20%","Eau de Parfum. Основной формат многих брендов."],["Extrait","20–40%","Самый насыщенный и стойкий формат."]],
  faqT:"Вопросы и ответы",
- faqs:[["Как сделать заказ?","На странице аромата нажмите «Заказать». В Telegram откроется готовое сообщение с названием, вам останется только отправить."],["Ароматы оригинальные?","Коллекция на этой странице — «Inspired collection»: ароматы по мотивам известных парфюмов. Это не продукция оригинальных брендов."],["Где цены?","Цену называем при заказе в Telegram. Она зависит от объёма."],["Можно ли попробовать аромат?","Да, в нашем магазине в Андижане есть парфюмерный бар. Там можно попробовать аромат на коже."],["Вы доставляете?","Детали доставки согласовываются при заказе в Telegram."]],
+ faqs:[["Как сделать заказ?","На странице аромата нажмите «Заказать». В Telegram откроется готовое сообщение с названием, вам останется только отправить."],["Ароматы оригинальные?","Коллекция на этой странице — «Inspired collection»: ароматы по мотивам известных парфюмов. Это не продукция оригинальных брендов."],["Где цены?","Цена указана на странице каждого аромата рядом с объёмом: 6, 10, 20, 30, 50 и 100 мл."],["Можно ли попробовать аромат?","Да, в нашем магазине в Андижане есть парфюмерный бар. Там можно попробовать аромат на коже."],["Вы доставляете?","Детали доставки согласовываются при заказе в Telegram."]],
  delT:"Доставка и оплата",delP:["Заказы принимаются через Telegram.","Способ и срок доставки, а также детали оплаты согласовываются при заказе в Telegram.","Заказ можно забрать самостоятельно в нашем магазине в Андижане."],
  conT:"Контакты",conLead:"Есть вопрос? Напишите или позвоните.",phone:"Телефон",tg:"Telegram",addr:"Магазин",addrV:"Андижан, торговый центр",copy:"Копировать",call:"Позвонить",write:"Написать",tgMissing:"Telegram пока не добавлен",
  theme:"Тема",auto:"Авто",light:"Светлая",dark:"Тёмная",rights:"Все права защищены.",
@@ -406,7 +413,7 @@ const STR={1:{uz:"Yengil",ru:"Лёгкий"},2:{uz:"O'rtacha",ru:"Средний
 /* ============ data ============ */
 const P=[
  {id:"sauvage-elixir",brand:"Dior",name:"Sauvage Elixir",g:"m",n:["zi","zy","yog"],o:["evening","date"],s:3,img:1,g1:"#1a2540"},
- {id:"meteore",brand:"Louis Vuitton",name:"Météore",g:"m",n:["sitrus","zir","yog"],o:["work","daily"],s:2,img:1,g1:"#2a4468"},
+ {id:"meteore",brand:"Louis Vuitton",name:"Météore",g:"u",n:["sitrus","zir","yog"],o:["work","daily"],s:2,img:1,g1:"#2a4468"},
  {id:"tilia",brand:"Marc-Antoine Barrois",name:"Tilia",g:"u",n:["gul","yum","asal"],o:["date","daily"],s:2,img:1,g1:"#5b4416"},
  {id:"aventus",brand:"Creed",name:"Aventus",g:"m",n:["mev","qs","berg"],o:["formal","work","date"],s:3,img:1,g1:"#2d3a2a"},
  {id:"invictus",brand:"Rabanne",name:"Invictus",g:"m",n:["deng","sitrus","yog"],o:["active","daily"],s:2,img:1,g1:"#33404f"},
@@ -416,9 +423,8 @@ const P=[
  {id:"my-way",brand:"Giorgio Armani",name:"My Way",g:"f",n:["gul","sitrus","yum"],o:["daily","date"],s:2,img:1,g1:"#5a3a2e"},
  {id:"chance-tendre",brand:"Chanel",name:"Chance Eau Tendre",g:"f",n:["gul","mev","sitrus"],o:["daily","active"],s:1,img:1,g1:"#5a2f45"},
  {id:"swy-intensely",brand:"Giorgio Armani",name:"Stronger With You Intensely",g:"m",n:["van","shir","amb"],o:["evening","date"],s:3,img:1,g1:"#5a2a10"},
- {id:"le-beau",brand:"Jean Paul Gaultier",name:"Le Beau",g:"m",n:["shir","amb","trop"],o:["evening","active"],s:2,img:1,g1:"#0f3550"},
  {id:"lv-lovers",brand:"Louis Vuitton",name:"LV Lovers",g:"m",n:["yog","yash","pud"],o:["work","formal"],s:2,img:1,g1:"#4d3d12"},
- {id:"imagination",brand:"Louis Vuitton",name:"Imagination",g:"m",n:["sitrus","ner","qch"],o:["daily","active"],s:2,svg:["#8fd3d0","#1c5b63"]},
+ {id:"imagination",brand:"Louis Vuitton",name:"Imagination",g:"u",n:["sitrus","ner","qch"],o:["daily","active"],s:2,svg:["#8fd3d0","#1c5b63"]},
  {id:"black-afgano",brand:"Nasomatto",name:"Black Afgano",g:"u",n:["ud","smol","tam"],o:["evening"],s:3,svg:["#2a2118","#0c0a08"]},
  {id:"hibiscus-mahajad",brand:"Maison Crivelli",name:"Hibiscus Mahajad",g:"u",n:["gib","gul"],o:["date","daily"],s:2,svg:["#c0476b","#5a1b33"]},
  {id:"symphony",brand:"Louis Vuitton",name:"Symphony",g:"u",n:["sitrus","gul"],o:["daily","date"],s:1,svg:["#c8b5ee","#5a4a8a"]},
@@ -437,7 +443,7 @@ const $=s=>document.querySelector(s);
 const t=()=>T[lang];
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const notesOf=p=>(lang==="uz"&&p.nf)?p.nf:p.n.map(k=>(NOTES[k]||{})[lang]||k);
+const notesOf=p=>p.nf?(lang==="uz"?p.nf:p.nf.map(n=>MP_NOTA_RU[n]||n)):p.n.map(k=>(NOTES[k]||{})[lang]||k);
 const I={
  bag:'<svg class="ic" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
  menu:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
@@ -498,10 +504,11 @@ const cartCount=()=>cart.reduce((a,x)=>a+x.q,0);
 function saveCart(){store.set("mp_cart",JSON.stringify(cart));renderHeader()}
 function cartAdd(id,size){size=+size||30;const ex=cart.find(x=>x.id===id&&x.size===size);if(ex)ex.q++;else cart.push({id,size,q:1});saveCart();toast(t().added)}
 function cartText(){const tt=t();let sum=0,all=true;const L=cart.map((x,i)=>{const p=BY[x.id];const v=(CONFIG.PRICES[p.id]||{})[x.size];if(v)sum+=v*x.q;else all=false;return `${i+1}) ${p.name}${p.brand!=="Maestro"?" ("+p.brand+")":" (Maestro)"} — ${x.size} ${tt.ml}${x.q>1?" × "+x.q:""}${v?" — "+price(p,x.size):""}`}).join("\n");const fm=new Intl.NumberFormat("ru-RU").format(sum).replace(/ /g," ")+(lang==="uz"?" so'm":" сум");return `${tt.msgHello}\n`+L+`\n${tt.total}: ${cartCount()} ${tt.pcs}`+(all&&sum?` — ${fm}`:`\n${tt.msgPrice}`)}
+function cartSum(){let s=0;for(const x of cart){const v=(CONFIG.PRICES[x.id]||{})[x.size];if(!v)return"";s+=v*x.q}return" — "+new Intl.NumberFormat("ru-RU").format(s).replace(/ /g," ")+(lang==="uz"?" so'm":" сум")}
 function cartOrderBtn(){const txt=cartText(),tt=t();if(CONFIG.TG)return `<a class="btn" target="_blank" rel="noopener" href="https://t.me/${CONFIG.TG}?text=${encodeURIComponent(txt)}" data-tgcopy="${esc(txt)}">${I.tg}${tt.cartOrder}</a>`;return `<button class="btn" data-copy="${esc(txt)}">${I.tg}${tt.cartOrder}</button>`}
 function pageCart(){const tt=t();if(!cart.length)return `<div class="page wrap fade"><h1>${tt.cart}</h1><div class="empty" style="margin-top:22px">${tt.cartEmpty}<br><br><a class="btn sm" href="#catalog">${tt.catalog}</a></div></div>`;
- return `<div class="page wrap fade" style="max-width:760px"><h1>${tt.cart}</h1><div class="cartl">${cart.map((x,i)=>{const p=BY[x.id];return `<div class="ci"><a href="#p-${p.id}">${p.img?`<img src="img/p-${p.id}.jpg" alt="">`:bottleSVG(p)}</a><div style="min-width:0"><div class="b">${esc(p.brand)}</div><div class="n">${esc(p.name)}</div><div class="szs">${CONFIG.SIZES.map(s=>`<button data-csz="${i}" data-v="${s}" aria-pressed="${s===x.size}">${s} ${tt.ml}</button>`).join("")}</div></div><div class="qty"><div class="row"><button data-cq="${i}" data-d="-1" aria-label="-">−</button><b>${x.q}</b><button data-cq="${i}" data-d="1" aria-label="+">+</button></div><button class="rm" data-crm="${i}">${tt.rm}</button></div></div>`}).join("")}</div>
- <div class="cartsum"><div style="display:flex;justify-content:space-between;font-weight:700"><span>${tt.total}</span><span>${cartCount()} ${tt.pcs}</span></div>${cartOrderBtn()}<p class="muted" style="margin:0;font-size:12px">${tt.cartNote}</p><button class="btn ghost sm" data-cclear="1">${tt.cartClear}</button></div></div>`}
+ return `<div class="page wrap fade" style="max-width:760px"><h1>${tt.cart}</h1><div class="cartl">${cart.map((x,i)=>{const p=BY[x.id];return `<div class="ci"><a href="#p-${p.id}">${p.img?`<img src="img/p-${p.id}.jpg" alt="">`:bottleSVG(p)}</a><div style="min-width:0"><div class="b">${esc(p.brand)}</div><div class="n">${esc(p.name)}</div><div class="szs">${CONFIG.SIZES.map(s=>`<button data-csz="${i}" data-v="${s}" aria-pressed="${s===x.size}">${s} ${tt.ml}</button>`).join("")}</div><div class="cp">${price(p,x.size)?(x.q>1?x.q+" × ":"")+price(p,x.size):tt.priceAsk}</div></div><div class="qty"><div class="row"><button data-cq="${i}" data-d="-1" aria-label="-">−</button><b>${x.q}</b><button data-cq="${i}" data-d="1" aria-label="+">+</button></div><button class="rm" data-crm="${i}">${tt.rm}</button></div></div>`}).join("")}</div>
+ <div class="cartsum"><div style="display:flex;justify-content:space-between;font-weight:700"><span>${tt.total}</span><span>${cartCount()} ${tt.pcs}${cartSum()}</span></div>${cartOrderBtn()}<p class="muted" style="margin:0;font-size:12px">${tt.cartNote}</p><button class="btn ghost sm" data-cclear="1">${tt.cartClear}</button></div></div>`}
 function toggleFav(id){favs=isFav(id)?favs.filter(x=>x!==id):[...favs,id];store.set("mp_favs",JSON.stringify(favs));renderHeader();document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>b.setAttribute("aria-pressed",isFav(id)))}
 
 /* ============ components ============ */
@@ -513,7 +520,8 @@ function card(p){
    <a class="pic stretch" href="#p-${p.id}" aria-label="${esc(p.name)}">${pic(p)}</a>
    <div class="meta"><div class="b">${esc(p.brand)}</div><div class="n">${esc(p.name)}</div>
    <div class="nt">${notesOf(p).slice(0,3).join(" · ")}</div>${seasonMini(p)}
-   <div class="pr"><span>${lo?t().from+" "+price(p,Object.keys(CONFIG.PRICES[p.id])[0]):t().priceAsk}</span><button class="addc" data-addcart="${p.id}" data-sz="30" aria-label="${t().toCart}">${I.bag}</button></div></div></article>`;
+   <div class="sz">${CONFIG.SIZES.join(" · ")} ${t().ml}</div>
+   <div class="pr"><span>${lo?CONFIG.SIZES[0]+" "+t().ml+" — "+price(p,CONFIG.SIZES[0]):t().priceAsk}</span><button class="addc" data-addcart="${p.id}" data-sz="30" aria-label="${t().toCart}">${I.bag}</button></div></div></article>`;
 }
 function renderHeader(){
   const tt=t(),cur=route.split("-")[0];
@@ -585,7 +593,7 @@ function filtered(){
     if(F.str&&p.s!==F.str)return false;
     if(F.season&&!(p.ss||[]).includes(F.season))return false;
     if(F.ob&&p.ob!==F.ob)return false;
-    if(F.q){const q=F.q.toLowerCase();const hay=(p.name+" "+p.brand+" "+p.n.map(k=>(NOTES[k]||{uz:""}).uz+" "+(NOTES[k]||{ru:""}).ru).join(" ")+" "+(p.nf||[]).join(" ")).toLowerCase();if(!hay.includes(q))return false}
+    if(F.q){const q=F.q.toLowerCase();const hay=(p.name+" "+p.brand+" "+p.n.map(k=>(NOTES[k]||{uz:""}).uz+" "+(NOTES[k]||{ru:""}).ru).join(" ")+" "+(p.nf||[]).map(n=>n+" "+(MP_NOTA_RU[n]||"")).join(" ")).toLowerCase();if(!hay.includes(q))return false}
     return true});
   if(F.sort==="az")r=[...r].sort((a,b)=>a.name.localeCompare(b.name));
   if(F.sort==="new")r=[...r].sort((a,b)=>CONFIG.NEW.includes(b.id)-CONFIG.NEW.includes(a.id));
@@ -623,7 +631,7 @@ function openSheet(k){
 function closeSheet(){$("#sheet").classList.remove("on");if(!$("#drawer").classList.contains("on"))$("#scrim").classList.remove("on")}
 
 function pagePDP(id){
-  const p=BY[id];if(!p)return `<div class="page wrap"><h1>${t().e404}</h1><p><a class="link" href="#catalog">${t().catalog}</a></p></div>`;
+  const p=BY[id]||BY[MP_ESKI[id]];if(!p)return `<div class="page wrap"><h1>${t().e404}</h1><p><a class="link" href="#catalog">${t().catalog}</a></p></div>`;
   const tt=t(),size=pdpSize||30;
   const sim=P.filter(x=>x.id!==p.id&&(x.g===p.g||x.n.some(n=>p.n.includes(n)))).slice(0,4);
   const idx=P.indexOf(p),nx=P[(idx+1)%P.length];
@@ -634,9 +642,9 @@ function pagePDP(id){
   <div><span class="eyebrow">${esc(p.brand)} · ${tt.g[p.g]}</span><h1>${esc(p.name)}</h1>
    <div class="notes">${notesOf(p).map(n=>`<span class="note">${n}</span>`).join("")}</div>
    ${catInfo(p,lang)}
-   <p class="muted" style="margin:0 0 14px">${p.cat&&p.brand!=="Maestro"?"":tt.inspired+". "}${tt.strength}: ${STR[p.s][lang].toLowerCase()}.</p>
+   <p class="muted" style="margin:0 0 14px">${tt.inspired}. ${tt.strength}: ${STR[p.s][lang].toLowerCase()}.</p>
    <div class="eyebrow" style="color:var(--muted)">${tt.pickSize}</div>
-   <div class="sizes">${CONFIG.SIZES.map(s=>`<button class="size" data-size="${s}" aria-pressed="${s===size}">${s}<small>${tt.ml}</small></button>`).join("")}</div>
+   <div class="sizes">${CONFIG.SIZES.map(s=>`<button class="size" data-size="${s}" aria-pressed="${s===size}">${s} ${tt.ml}${price(p,s)?`<small>${price(p,s)}</small>`:""}</button>`).join("")}</div>
    <div class="price">${pr||`<span style="font-size:26px;color:var(--muted)">${tt.priceAsk}</span>`}</div>${pr?`<p class="muted" style="margin:-8px 0 14px;font-size:13px;color:var(--gold)">${perk(p,size)}</p>`:""}
    <div class="buyrow"><button class="btn ghost" data-addcart="${p.id}" data-sz="${size}">${I.bag}${tt.toCart}</button>${orderBtn(p,size)}<button class="circle" data-fav="${p.id}" aria-pressed="${isFav(p.id)}" aria-label="${tt.favs}">${I.heart}</button></div>
    <p class="muted" style="font-size:12px;margin:8px 0 0">${tt.tgNote}</p>
